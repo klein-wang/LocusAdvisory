@@ -49,9 +49,8 @@ LocusAdvisory/
 ├── tests/                      # Unit tests
 │   └── test_pipeline.py
 │
-├── docs/                       # Product docs
-│   ├── prd.md
-│   └── MVP 产品设计文档.docx
+├── docs/                       # Technical documentation
+│   └── ARCHITECTURE.md
 │
 ├── data/                       # SQLite DB (auto-created, gitignored)
 │   └── locus.db
