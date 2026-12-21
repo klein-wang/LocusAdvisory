@@ -18,6 +18,9 @@ from breakdown import (
     compute_type_breakdown,
     compute_asset_vs_liability,
     compute_net_worth_growth,
+    compute_balance_sheet,
+    compute_kpis,
+    compute_forecast_summary,
 )
 from sow_types import SOW_TYPES, get_sow_type
 from currencies import convert_to_currency, DEFAULT_CURRENCY, DEFAULT_EXCHANGE_RATES, CURRENCIES
@@ -125,6 +128,27 @@ def run_pipeline_from_sow_list(
     net_worth_growth = compute_net_worth_growth(
         sow_list, target_months, forecasts_for_breakdown,
         display_currency=display_currency, currency_rates=effective_rates,
+    )
+
+    balance_sheet = compute_balance_sheet(
+        sow_list, target_months, forecasts_for_breakdown,
+        display_currency=display_currency, currency_rates=effective_rates,
+    )
+
+    stochastic_summary_for_bs = _build_stochastic_summary(forecasts, sow_list) if stochastic else None
+
+    kpis = compute_kpis(
+        sow_list, target_months, forecasts_for_breakdown,
+        display_currency=display_currency, currency_rates=effective_rates,
+        stochastic_summary=stochastic_summary_for_bs,
+        sow_contribution_overrides=sow_contribution_overrides or {},
+        contribution_overrides=contribution_overrides or {},
+    )
+
+    forecast_summary = compute_forecast_summary(
+        sow_list, target_months, forecasts_for_breakdown,
+        display_currency=display_currency, currency_rates=effective_rates,
+        stochastic_summary=stochastic_summary_for_bs,
     )
 
     sow_summaries = []
@@ -241,6 +265,9 @@ def run_pipeline_from_sow_list(
         "type_percentage": type_pct,
         "asset_vs_liability": asset_liability,
         "net_worth_growth": net_worth_growth,
+        "balance_sheet": balance_sheet,
+        "kpis": kpis,
+        "forecast_summary": forecast_summary,
         "forecasts": forecasts,
         "assumptions": _build_assumptions(
             sow_list, growth_overrides, contribution_overrides,
@@ -252,7 +279,7 @@ def run_pipeline_from_sow_list(
     if stochastic:
         result["forecasts"] = forecasts_for_breakdown
         result["stochastic_forecasts"] = forecasts
-        result["stochastic_summary"] = _build_stochastic_summary(forecasts, sow_list)
+        result["stochastic_summary"] = stochastic_summary_for_bs
 
     return result
 
