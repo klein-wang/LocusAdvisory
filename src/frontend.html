@@ -211,6 +211,62 @@
   .rating-star { width: 36px; height: 36px; cursor: pointer; font-size: 26px; color: var(--border-strong); transition: all 0.15s ease; display: flex; align-items: center; justify-content: center; }
   .rating-star.active, .rating-star:hover { color: #f59e0b; }
 
+  .summary-headline { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 14px; }
+  .sentiment-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; margin-bottom: 20px; }
+  .sentiment-badge.pos { background: var(--pos-subtle); color: var(--pos); }
+  .sentiment-badge.neg { background: var(--neg-subtle); color: var(--neg); }
+  .sentiment-badge.neutral { background: var(--accent-subtle); color: var(--accent); }
+
+  .pos-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .pos-metric { background: var(--bg-elevated); border-radius: var(--radius-sm); padding: 14px 16px; }
+  .pos-metric .pm-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; font-weight: 600; }
+  .pos-metric .pm-val { font-size: 18px; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .pos-metric .pm-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  .drivers-list { margin-bottom: 20px; }
+  .driver-row { margin-bottom: 12px; }
+  .driver-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+  .driver-label { font-weight: 600; font-size: 13px; }
+  .driver-stats { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .driver-bar-wrap { height: 6px; background: var(--bg-elevated); border-radius: 3px; overflow: hidden; }
+  .driver-bar { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--accent), #3b82f6); transition: width 0.4s ease; }
+  .driver-bar.neg { background: linear-gradient(90deg, var(--neg), #f87171); }
+
+  .risk-list { display: flex; flex-direction: column; gap: 10px; }
+  .risk-item { display: flex; gap: 10px; padding: 12px 16px; border-radius: var(--radius-sm); border-left: 3px solid; font-size: 13px; }
+  .risk-item.high { background: var(--neg-subtle); border-left-color: var(--neg); color: var(--neg); }
+  .risk-item.medium { background: rgba(245, 158, 11, 0.12); border-left-color: #f59e0b; color: #b45309; }
+  [data-theme="dark"] .risk-item.medium { color: #fbbf24; }
+  .risk-item.low { background: var(--pos-subtle); border-left-color: var(--pos); color: var(--pos); }
+  .risk-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .risk-text { font-weight: 500; }
+
+  .bs-table { width: 100%; border-collapse: separate; border-spacing: 0; margin-bottom: 8px; }
+  .bs-table th, .bs-table td { padding: 10px 14px; font-size: 13px; text-align: right; border-bottom: 1px solid var(--border); }
+  .bs-table th:first-child, .bs-table td:first-child { text-align: left; }
+  .bs-table thead th { font-weight: 600; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px; }
+  .bs-section-header td { background: var(--bg-elevated); font-weight: 700; color: var(--text-secondary); border-bottom: 1px solid var(--border-strong); }
+  .bs-subtotal td { background: var(--bg-elevated); font-weight: 600; }
+  .bs-grand-total td { background: var(--accent-subtle); font-weight: 700; color: var(--accent); border-top: 2px solid var(--accent); font-size: 14px; }
+  .bs-net-worth td { background: var(--bg-elevated); font-weight: 700; font-size: 14px; }
+  .bs-verified { font-size: 11px; color: var(--pos); margin-top: 6px; }
+  .bs-chg-pos { color: var(--pos); font-variant-numeric: tabular-nums; }
+  .bs-chg-neg { color: var(--neg); font-variant-numeric: tabular-nums; }
+  .bs-empty-row td { color: var(--muted); font-style: italic; text-align: center; padding: 12px; }
+
+  .kpi-group-title { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .kpi-tile { background: var(--bg-elevated); border-radius: var(--radius-sm); padding: 16px 18px; border: 1px solid var(--border); }
+  .kpi-tile .kt-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; font-weight: 600; }
+  .kpi-tile .kt-value { font-size: 22px; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+  .kpi-tile .kt-compare { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .kpi-tile .kt-interpretation { font-size: 11px; color: var(--muted); margin-top: 6px; font-style: italic; line-height: 1.4; }
+  .kpi-tile .kt-bar { height: 4px; background: var(--border); border-radius: 2px; margin-top: 10px; overflow: hidden; }
+  .kpi-tile .kt-bar-fill { height: 100%; border-radius: 2px; background: var(--accent); }
+
+  .section-title { font-size: 15px; font-weight: 600; margin: 28px 0 14px 0; color: var(--text); letter-spacing: -0.005em; display: flex; align-items: center; gap: 10px; }
+  .section-title::before { content: ''; width: 3px; height: 18px; background: linear-gradient(180deg, var(--accent), #3b82f6); border-radius: 2px; }
+
   @media (max-width: 768px) {
     .container { padding: 16px; }
     .header { flex-direction: column; gap: 16px; align-items: flex-start; padding: 20px; }
@@ -222,6 +278,9 @@
     .welcome-hero { padding: 28px; }
     .welcome-hero h1 { font-size: 22px; }
     .guide-grid { grid-template-columns: 1fr; }
+    .pos-metrics { grid-template-columns: 1fr 1fr; }
+    .kpi-grid { grid-template-columns: 1fr 1fr; }
+    .summary-headline { font-size: 18px; }
   }
 </style>
 </head>
@@ -482,6 +541,21 @@
             <h2>Allocation</h2>
             <div class="chart-wrap"><canvas id="pieChart"></canvas></div>
           </div>
+        </div>
+
+        <div class="card" id="summaryCard">
+          <h2>Forecast Summary</h2>
+          <div id="summaryContent"></div>
+        </div>
+
+        <div class="card" id="balanceSheetCard">
+          <h2>Balance Sheet</h2>
+          <div id="balanceSheetContent"></div>
+        </div>
+
+        <div class="card" id="kpiDetailsCard">
+          <h2>Financial KPIs</h2>
+          <div id="kpiDetailsContent"></div>
         </div>
       </div>
     </div>
@@ -1101,6 +1175,244 @@ function renderForecast(result) {
       }
     });
   }
+
+  renderForecastSummary(result);
+  renderBalanceSheet(result);
+  renderKpiDetails(result);
+}
+
+function renderForecastSummary(result) {
+  const container = document.getElementById('summaryContent');
+  const data = result.forecast_summary;
+  if (!data) { container.innerHTML = '<p style="color: var(--muted);">No forecast summary available.</p>'; return; }
+  const cur = data.position ? data.position.display_currency : result.display_currency || 'HKD';
+
+  let sentimentClass = 'neutral';
+  let sentimentIcon = '\u25D0';
+  const senText = data.balance_sheet_sentiment || '';
+  if (/solid|healthy|strong|positive/i.test(senText)) { sentimentClass = 'pos'; sentimentIcon = '\u2713'; }
+  else if (/risk|warn|negativ|concern/i.test(senText)) { sentimentClass = 'neg'; sentimentIcon = '\u26A0'; }
+
+  let html = '<div class="summary-headline">' + (data.headline || '') + '</div>';
+  html += '<div class="sentiment-badge ' + sentimentClass + '"><span class="sentiment-icon">' + sentimentIcon + '</span><span>' + senText + '</span></div>';
+
+  const pos = data.position || {};
+  const period = data.period || {};
+  html += '<div class="pos-metrics">';
+  html += '<div class="pos-metric"><div class="pm-label">Period</div><div class="pm-val" style="font-size:14px;">' + (period.start || '') + ' \u2192 ' + (period.end || '') + '</div><div class="pm-sub">' + (period.forecast_horizon_label || '') + '</div></div>';
+  html += '<div class="pos-metric"><div class="pm-label">Start Net Worth</div><div class="pm-val">' + formatMoney(pos.start_net_worth || 0, cur) + '</div></div>';
+  html += '<div class="pos-metric"><div class="pm-label">End Net Worth</div><div class="pm-val ' + ((pos.net_worth_delta || 0) >= 0 ? 'pos' : 'neg') + '">' + formatMoney(pos.end_net_worth || 0, cur) + '</div></div>';
+  html += '<div class="pos-metric"><div class="pm-label">Net Worth Change</div><div class="pm-val ' + ((pos.net_worth_delta || 0) >= 0 ? 'pos' : 'neg') + '">' + ((pos.net_worth_delta || 0) >= 0 ? '+' : '') + formatMoney(pos.net_worth_delta || 0, cur) + '</div><div class="pm-sub">' + ((pos.net_worth_growth_pct || 0) >= 0 ? '+' : '') + (pos.net_worth_growth_pct || 0).toFixed(2) + '%</div></div>';
+  html += '</div>';
+
+  const drivers = data.top_growth_drivers || [];
+  if (drivers.length > 0) {
+    html += '<div class="section-title">Top Growth Drivers</div>';
+    html += '<div class="drivers-list">';
+    const maxPct = Math.max.apply(null, drivers.map(function(d) { return Math.abs(d.contribution_pct_of_total || 0); }));
+    for (let i = 0; i < drivers.length; i++) {
+      const d = drivers[i];
+      const barPct = maxPct > 0 ? (Math.abs(d.contribution_pct_of_total || 0) / maxPct) * 100 : 0;
+      const isNeg = (d.growth_abs || 0) < 0;
+      html += '<div class="driver-row">';
+      html += '<div class="driver-header"><span class="driver-label">' + (i + 1) + '. ' + d.label + '</span><span class="driver-stats">' + (isNeg ? '-' : '+') + formatMoney(Math.abs(d.growth_abs || 0), cur) + ' \u00B7 ' + (d.growth_pct || 0).toFixed(2) + '% \u00B7 ' + (d.contribution_pct_of_total || 0).toFixed(1) + '% of total</span></div>';
+      html += '<div class="driver-bar-wrap"><div class="driver-bar ' + (isNeg ? 'neg' : '') + '" style="width:' + barPct + '%;"></div></div>';
+      html += '</div>';
+    }
+    html += '</div>';
+  }
+
+  const risks = data.risk_factors || [];
+  if (risks.length > 0) {
+    html += '<div class="section-title">Risk Alerts</div>';
+    html += '<div class="risk-list">';
+    for (let i = 0; i < risks.length; i++) {
+      const r = risks[i];
+      const sev = r.severity || 'medium';
+      const icon = sev === 'high' ? '\u26A0' : (sev === 'medium' ? '\u26A1' : '\u2139');
+      html += '<div class="risk-item ' + sev + '"><span class="risk-icon">' + icon + '</span><span class="risk-text">' + r.warning + '</span></div>';
+    }
+    html += '</div>';
+  } else {
+    html += '<div class="section-title">Risk Alerts</div>';
+    html += '<div class="risk-list"><div class="risk-item low"><span class="risk-icon">\u2713</span><span class="risk-text">No significant risk factors detected.</span></div></div>';
+  }
+
+  const mc = data.monte_carlo_confidence;
+  if (mc && (mc.p5 || mc.p50 || mc.p95)) {
+    html += '<div class="section-title">Monte Carlo Confidence</div>';
+    html += '<div class="pos-metrics">';
+    html += '<div class="pos-metric"><div class="pm-label">P5 (Conservative)</div><div class="pm-val">' + formatMoney(mc.p5 || 0, cur) + '</div></div>';
+    html += '<div class="pos-metric"><div class="pm-label">P50 (Moderate)</div><div class="pm-val">' + formatMoney(mc.p50 || 0, cur) + '</div></div>';
+    html += '<div class="pos-metric"><div class="pm-label">P95 (Aggressive)</div><div class="pm-val">' + formatMoney(mc.p95 || 0, cur) + '</div></div>';
+    html += '</div>';
+  }
+
+  container.innerHTML = html;
+}
+
+function renderBalanceSheet(result) {
+  const container = document.getElementById('balanceSheetContent');
+  const bs = result.balance_sheet;
+  if (!bs) { container.innerHTML = '<p style="color: var(--muted);">No balance sheet available.</p>'; return; }
+  const cur = bs.display_currency || result.display_currency || 'HKD';
+  const histLabel = bs.historical_month || '';
+  const fcLabel = bs.forecast_month || '';
+  const fmtMoney = function(v) { return formatMoney(v || 0, cur); };
+  const fmtChg = function(v, pct) {
+    const vv = v || 0;
+    const cls = vv >= 0 ? 'bs-chg-pos' : 'bs-chg-neg';
+    const sign = vv >= 0 ? '+' : '';
+    return '<span class="' + cls + '">' + sign + fmtMoney(vv) + ' (' + sign + (pct || 0).toFixed(2) + '%)</span>';
+  };
+
+  let html = '<p style="color: var(--muted); font-size: 12px; margin-bottom: 14px;">Comparing <strong>' + histLabel + '</strong> (historical) to <strong>' + fcLabel + '</strong> (forecast).</p>';
+  html += '<table class="bs-table"><thead><tr><th></th><th>Historical ' + histLabel + '</th><th>Forecast ' + fcLabel + '</th><th>Change</th></tr></thead><tbody>';
+
+  const sections = bs.assets && bs.assets.sections ? bs.assets.sections : {};
+  const sectionOrder = ['current_assets', 'operating_assets', 'investment_assets', 'capital_assets'];
+  let firstAssetSection = true;
+  for (let i = 0; i < sectionOrder.length; i++) {
+    const key = sectionOrder[i];
+    const sec = sections[key];
+    if (!sec) continue;
+    if (firstAssetSection) { html += '<tr class="bs-section-header"><td colspan="4">ASSETS</td></tr>'; firstAssetSection = false; }
+    html += '<tr class="bs-section-header"><td colspan="4">' + sec.label + '</td></tr>';
+    const items = sec.items || {};
+    const itemKeys = Object.keys(items);
+    if (itemKeys.length === 0) {
+      html += '<tr class="bs-empty-row"><td colspan="4">No items</td></tr>';
+    } else {
+      for (let j = 0; j < itemKeys.length; j++) {
+        const it = items[itemKeys[j]];
+        html += '<tr><td style="padding-left: 28px;">' + it.label + '</td><td>' + fmtMoney(it.historical) + '</td><td>' + fmtMoney(it.forecast) + '</td><td>' + fmtChg(it.change, it.change_pct) + '</td></tr>';
+      }
+    }
+    html += '<tr class="bs-subtotal"><td>' + sec.label + ' Subtotal</td><td>' + fmtMoney(sec.subtotal_historical) + '</td><td>' + fmtMoney(sec.subtotal_forecast) + '</td><td>' + fmtChg(sec.subtotal_forecast - sec.subtotal_historical, sec.subtotal_historical ? ((sec.subtotal_forecast - sec.subtotal_historical) / Math.abs(sec.subtotal_historical) * 100) : 0) + '</td></tr>';
+  }
+  if (firstAssetSection) { html += '<tr class="bs-section-header"><td colspan="4">ASSETS</td></tr>'; }
+  const assetTotals = bs.assets || {};
+  html += '<tr class="bs-grand-total"><td>Total Assets</td><td>' + fmtMoney(assetTotals.total_historical) + '</td><td>' + fmtMoney(assetTotals.total_forecast) + '</td><td>' + fmtChg(assetTotals.total_change, assetTotals.total_change_pct) + '</td></tr>';
+
+  html += '<tr style="height: 10px;"><td colspan="4"></td></tr>';
+
+  const liabSections = bs.liabilities && bs.liabilities.sections ? bs.liabilities.sections : {};
+  html += '<tr class="bs-section-header"><td colspan="4">LIABILITIES</td></tr>';
+  const lSecKeys = Object.keys(liabSections);
+  if (lSecKeys.length === 0) {
+    html += '<tr class="bs-empty-row"><td colspan="4">No liabilities</td></tr>';
+  } else {
+    for (let i = 0; i < lSecKeys.length; i++) {
+      const sec = liabSections[lSecKeys[i]];
+      html += '<tr class="bs-section-header"><td colspan="4">' + sec.label + '</td></tr>';
+      const items = sec.items || {};
+      const itemKeys = Object.keys(items);
+      for (let j = 0; j < itemKeys.length; j++) {
+        const it = items[itemKeys[j]];
+        html += '<tr><td style="padding-left: 28px;">' + it.label + '</td><td>' + fmtMoney(it.historical) + '</td><td>' + fmtMoney(it.forecast) + '</td><td>' + fmtChg(it.change, it.change_pct) + '</td></tr>';
+      }
+      html += '<tr class="bs-subtotal"><td>' + sec.label + ' Subtotal</td><td>' + fmtMoney(sec.subtotal_historical) + '</td><td>' + fmtMoney(sec.subtotal_forecast) + '</td><td>' + fmtChg(sec.subtotal_forecast - sec.subtotal_historical, sec.subtotal_historical ? ((sec.subtotal_forecast - sec.subtotal_historical) / Math.abs(sec.subtotal_historical) * 100) : 0) + '</td></tr>';
+    }
+  }
+  const liabTotals = bs.liabilities || {};
+  html += '<tr class="bs-grand-total"><td>Total Liabilities</td><td>' + fmtMoney(liabTotals.total_historical) + '</td><td>' + fmtMoney(liabTotals.total_forecast) + '</td><td>' + fmtChg(liabTotals.total_change, liabTotals.total_change_pct) + '</td></tr>';
+
+  html += '<tr style="height: 10px;"><td colspan="4"></td></tr>';
+
+  const nw = bs.net_worth || {};
+  html += '<tr class="bs-net-worth"><td>NET WORTH (Assets \u2212 Liabilities)</td><td>' + fmtMoney(nw.historical) + '</td><td>' + fmtMoney(nw.forecast) + '</td><td>' + fmtChg(nw.change, nw.change_pct) + '</td></tr>';
+
+  html += '</tbody></table>';
+
+  if (bs.accounting_identity_check) {
+    html += '<div class="bs-verified">\u2713 Accounting identity verified: Assets = Liabilities + Net Worth</div>';
+  } else {
+    html += '<div style="font-size:11px; color: var(--neg); margin-top:6px;">\u26A0 Accounting identity check failed</div>';
+  }
+
+  container.innerHTML = html;
+}
+
+function renderKpiDetails(result) {
+  const container = document.getElementById('kpiDetailsContent');
+  const kpis = result.kpis;
+  if (!kpis) { container.innerHTML = '<p style="color: var(--muted);">No KPIs available.</p>'; return; }
+  const cur = result.display_currency || 'HKD';
+  const fmt = function(v) { return formatMoney(v || 0, cur); };
+
+  let html = '';
+
+  html += '<div class="kpi-group-title">Leverage</div>';
+  html += '<div class="kpi-grid">';
+  const leverage = kpis.leverage || {};
+  const levers = [
+    { key: 'debt_to_asset_ratio', label: 'Debt-to-Asset', hint: 'Liabilities / Assets. < 0.5 = healthy.' },
+    { key: 'debt_to_net_worth_ratio', label: 'Debt-to-Net-Worth', hint: 'Liabilities / Net Worth. < 1.0 = healthy.' },
+    { key: 'asset_coverage_ratio', label: 'Asset Coverage', hint: 'Assets / Liabilities. > 2.0 = robust.' }
+  ];
+  for (let i = 0; i < levers.length; i++) {
+    const k = levers[i];
+    const d = leverage[k.key];
+    if (!d) continue;
+    html += '<div class="kpi-tile"><div class="kt-label">' + k.label + '</div>';
+    html += '<div class="kt-value">' + (d.forecast !== undefined ? d.forecast.toFixed(4) : '-') + '</div>';
+    html += '<div class="kt-compare">Historical: ' + (d.historical !== undefined ? d.historical.toFixed(4) : '-') + '</div>';
+    html += '<div class="kt-interpretation">' + (d.interpretation || k.hint) + '</div>';
+    html += '</div>';
+  }
+  html += '</div>';
+
+  html += '<div class="kpi-group-title">Growth Quality</div>';
+  html += '<div class="kpi-grid">';
+  const gq = kpis.growth_quality || {};
+  const gqItems = [
+    { key: 'asset_growth_pct', label: 'Asset Growth' },
+    { key: 'liability_growth_pct', label: 'Liability Growth' },
+    { key: 'net_worth_growth_pct', label: 'Net Worth Growth' },
+    { key: 'asset_vs_liability_growth_pct', label: 'Asset vs Liability Spread' }
+  ];
+  for (let i = 0; i < gqItems.length; i++) {
+    const it = gqItems[i];
+    const val = gq[it.key];
+    if (val === undefined) continue;
+    const cls = val >= 0 ? 'pos' : 'neg';
+    const sign = val >= 0 ? '+' : '';
+    html += '<div class="kpi-tile"><div class="kt-label">' + it.label + '</div>';
+    html += '<div class="kt-value ' + cls + '">' + sign + val.toFixed(2) + '%</div>';
+    html += '</div>';
+  }
+  html += '</div>';
+
+  html += '<div class="kpi-group-title">Contribution Efficiency</div>';
+  html += '<div class="kpi-grid">';
+  const ce = kpis.contribution_efficiency || {};
+  const totalGrowth = (ce.total_contributions || 0) + (ce.compound_growth_component || 0);
+  const contribPct = ce.contribution_pct_of_growth || 0;
+  const compoundPct = ce.compound_pct_of_growth || 0;
+  html += '<div class="kpi-tile"><div class="kt-label">Total Contributions</div><div class="kt-value">' + fmt(ce.total_contributions) + '</div></div>';
+  html += '<div class="kpi-tile"><div class="kt-label">Compound Growth</div><div class="kt-value pos">' + fmt(ce.compound_growth_component) + '</div></div>';
+  html += '<div class="kpi-tile"><div class="kt-label">Contribution % of Growth</div><div class="kt-value">' + contribPct.toFixed(1) + '%</div><div class="kt-bar"><div class="kt-bar-fill" style="width:' + Math.min(contribPct, 100) + '%;"></div></div></div>';
+  html += '<div class="kpi-tile"><div class="kt-label">Compound % of Growth</div><div class="kt-value pos">' + compoundPct.toFixed(1) + '%</div><div class="kt-bar"><div class="kt-bar-fill" style="width:' + Math.min(compoundPct, 100) + '%; background: var(--pos);"></div></div></div>';
+  html += '</div>';
+
+  html += '<div class="kpi-group-title">Diversification</div>';
+  html += '<div class="kpi-grid">';
+  const div = kpis.diversification || {};
+  html += '<div class="kpi-tile"><div class="kt-label">Top-3 Asset Concentration</div><div class="kt-value">' + (div.top3_asset_concentration_pct || 0).toFixed(1) + '%</div><div class="kt-interpretation">What % of your portfolio is in the 3 largest holdings.</div></div>';
+  html += '<div class="kpi-tile"><div class="kt-label">HHI Index</div><div class="kt-value">' + (div.hhi_index || 0).toFixed(0) + '</div><div class="kt-interpretation">' + (div.hhi_interpretation || '') + ' (0=perfectly diversified, 10000=single asset)</div></div>';
+  html += '</div>';
+
+  const sr = kpis.scenario_resilience;
+  if (sr && (sr.p5_p50_spread_pct || sr.p50_p95_spread_pct || sr.confidence_range_width)) {
+    html += '<div class="kpi-group-title">Scenario Resilience (Stochastic)</div>';
+    html += '<div class="kpi-grid">';
+    html += '<div class="kpi-tile"><div class="kt-label">P5 \u2014 P50 Spread</div><div class="kt-value">' + (sr.p5_p50_spread_pct || 0).toFixed(2) + '%</div></div>';
+    html += '<div class="kpi-tile"><div class="kt-label">P50 \u2014 P95 Spread</div><div class="kt-value">' + (sr.p50_p95_spread_pct || 0).toFixed(2) + '%</div></div>';
+    html += '<div class="kpi-tile"><div class="kt-label">Confidence Range Width</div><div class="kt-value">' + (sr.confidence_range_width || 0).toFixed(2) + '%</div><div class="kt-interpretation">Wider = more forecast uncertainty.</div></div>';
+    html += '</div>';
+  }
+
+  container.innerHTML = html;
 }
 
 async function initCurrencySelects() {
