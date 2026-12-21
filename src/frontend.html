@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LocusAdvisory - Wealth Dashboard</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
   :root, [data-theme="light"] {
     --bg: #f4f6fb; --bg-elevated: #eef1f7; --card: #ffffff; --card-hover: #fafbfd;
@@ -531,6 +533,9 @@
         </div>
       </div>
       <div id="forecastResults" class="hidden">
+        <div style="display:flex;justify-content:flex-end;margin-bottom:16px;gap:8px;">
+          <button id="exportPdfBtn" class="btn btn-primary" onclick="exportForecastPDF()" style="display:none;">Export to PDF</button>
+        </div>
         <div class="kpi-row" id="kpiRow"></div>
         <div class="chart-row">
           <div class="card">
@@ -1179,6 +1184,7 @@ function renderForecast(result) {
   renderForecastSummary(result);
   renderBalanceSheet(result);
   renderKpiDetails(result);
+  showExportPdfButton();
 }
 
 function renderForecastSummary(result) {
@@ -1527,6 +1533,70 @@ async function resetCurrencyRatesToDefaults() {
       if (data.default_rates[code] !== undefined) inp.value = data.default_rates[code];
     });
   } catch (e) { showFlash(e.message, 'error'); }
+}
+
+function showExportPdfButton() {
+  const btn = document.getElementById('exportPdfBtn');
+  if (btn) btn.style.display = 'inline-block';
+}
+
+function exportForecastPDF() {
+  const section = document.getElementById('forecastResults');
+  if (!section) return;
+  const btn = document.getElementById('exportPdfBtn');
+  const originalText = btn.textContent;
+  btn.textContent = 'Generating PDF...';
+  btn.disabled = true;
+
+  const { jsPDF } = window.jspdf;
+
+  html2canvas(section, {
+    scale: 2,
+    useCORS: true,
+    backgroundColor: '#ffffff',
+    windowWidth: section.scrollWidth,
+    windowHeight: section.scrollHeight,
+    logging: false
+  }).then(function(canvas) {
+    const imgData = canvas.toDataURL('image/png');
+    const pdf = new jsPDF({
+      orientation: 'portrait',
+      unit: 'pt',
+      format: 'a4'
+    });
+    const pageWidth = pdf.internal.pageSize.getWidth();
+    const pageHeight = pdf.internal.pageSize.getHeight();
+    const imgWidth = pageWidth - 40;
+    const imgHeight = (canvas.height * imgWidth) / canvas.width;
+    let heightLeft = imgHeight;
+    let position = 20;
+
+    pdf.setFontSize(18);
+    pdf.text('LocusAdvisory - Forecast Report', 20, 30);
+    pdf.setFontSize(10);
+    pdf.text('Generated on ' + new Date().toLocaleString(), 20, 45);
+    position = 60;
+    heightLeft -= 50;
+
+    pdf.addImage(imgData, 'PNG', 20, position, imgWidth, imgHeight);
+    heightLeft -= pageHeight - 60;
+
+    while (heightLeft > 0) {
+      position = heightLeft - imgHeight + 60;
+      pdf.addPage();
+      pdf.addImage(imgData, 'PNG', 20, position, imgWidth, imgHeight);
+      heightLeft -= pageHeight;
+    }
+
+    pdf.save('locusadvisory-forecast-' + new Date().toISOString().slice(0,10) + '.pdf');
+    btn.textContent = originalText;
+    btn.disabled = false;
+  }).catch(function(err) {
+    console.error('PDF export failed:', err);
+    alert('PDF export failed: ' + err.message);
+    btn.textContent = originalText;
+    btn.disabled = false;
+  });
 }
 
 initTheme();
